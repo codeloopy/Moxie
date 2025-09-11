@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import SearchBar from './SearchBar'
 import { Check, Bell} from 'lucide-react';
-import { currentUserData } from '../Data';
 
-export default function Header() {
+export default function Header({currentUser}) {
   const [completedCount, setCompletedCount] = useState(0);
   const [totalCount, setTotalCount] = useState(0)
-  const [currentUser, setCurrentUser] = useState(currentUserData)
+  const [user, setUser] = useState(currentUser)
   return (
     <div>
       <header className="bg-white/80 backdrop-blur-xl border-b border-gray-200/50 sticky top-0 z-40">
@@ -25,7 +24,7 @@ export default function Header() {
               <button className="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center hover:bg-gray-200 transition-colors">
                 <Bell className="w-5 h-5 text-gray-600" />
               </button>
-              <img src={currentUser.avatar} alt="Profile" className="w-10 h-10 rounded-xl object-cover" />
+              <img src={user.avatar} alt="Profile" className="w-10 h-10 rounded-xl object-cover" />
             </div>
           </div>
 
